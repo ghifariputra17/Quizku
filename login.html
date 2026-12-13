@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>QuizKu - Masuk</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="login-page">
+<div class="login-card">
+  <div class="logo">🧠</div><h1>QuizKu</h1><p>Belajar lebih seru, satu kuis setiap hari.</p>
+  <form onsubmit="login(event)">
+    <label for="nama">Nama lengkap</label><input id="nama" autocomplete="name" required placeholder="Masukkan nama">
+    <label for="nim">NIM</label><input id="nim" inputmode="numeric" autocomplete="username" required placeholder="Masukkan NIM">
+    <button class="btn primary" type="submit">Masuk</button>
+  </form>
+</div>
+<script>function login(e){e.preventDefault();localStorage.setItem('user',JSON.stringify({nama:document.getElementById('nama').value,nim:document.getElementById('nim').value}));location.href='index.html';}</script>
+</body>
+</html>

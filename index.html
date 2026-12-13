@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizKu - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div>
+      <small>Ruang Belajar Digital</small>
+      <h1>QuizKu</h1>
+    </div>
+    <button class="icon-btn" onclick="logout()">Keluar</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p>Selamat datang kembali,</p>
+      <h2 id="namaUser">Ghifari 👋</h2>
+      <span>Siap belajar dan menguji kemampuanmu hari ini?</span>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><b id="totalKuis">0</b><small>Kuis Selesai</small></div>
+      <div class="stat"><b id="rataNilai">0</b><small>Rata-rata Nilai</small></div>
+      <div class="stat"><b id="jumlahSoal">0</b><small>Total Soal</small></div>
+    </section>
+
+    <div class="section-title"><h2>Kuis Tersedia</h2></div>
+    <div id="daftarKuis" class="quiz-list"></div>
+
+    <div class="section-title"><h2>Menu</h2></div>
+    <div class="menu-grid">
+      <a href="soal.html" class="menu-card">📝<b>Manajemen Soal</b><small>Tambah & kelola soal</small></a>
+      <a href="hasil.html" class="menu-card">📊<b>Hasil Belajar</b><small>Lihat riwayat nilai</small></a>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="active" href="index.html">🏠<span>Home</span></a>
+    <a href="soal.html">📝<span>Soal</span></a>
+    <a href="hasil.html">📊<span>Hasil</span></a>
+  </nav>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

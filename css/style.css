@@ -1,0 +1,979 @@
+
+/* ========================================
+   QUIZKU — MODERN MINIMALIS UNGU-PUTIH
+   ======================================== */
+
+/* 1. FONT */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+
+/* 2. CSS VARIABLES */
+:root {
+    --primary: #6d4aff;
+    --primary-dark: #5534e8;
+    --primary-soft: #f0ecff;
+
+    --ink: #211b36;
+    --muted: #817b95;
+    --line: #ebe8f4;
+
+    --surface: #ffffff;
+    --page: #f8f7fc;
+
+    --success: #16865c;
+    --danger: #d9485f;
+
+    --shadow: 0 12px 32px rgba(37, 24, 79, 0.06);
+    --radius: 20px;
+}
+
+
+/* 3. RESET & GLOBAL */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+
+/* 4. MAIN LAYOUT */
+.app {
+    width: min(100% - 40px, 1080px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding-bottom: 104px;
+}
+
+.container {
+    padding: 24px 0 12px;
+}
+
+
+/* 5. HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    padding: 26px 0 22px;
+    margin-bottom: 6px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.header small {
+    display: block;
+    margin-bottom: 4px;
+
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+}
+
+.header h1 {
+    margin: 0;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+
+/* 6. HERO SECTION */
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    margin-bottom: 22px;
+    padding: clamp(24px, 5vw, 38px);
+
+    color: #ffffff;
+    background: linear-gradient(
+        120deg,
+        #6d4aff 0%,
+        #8a70ff 100%
+    );
+
+    border-radius: 26px;
+    box-shadow: 0 16px 36px rgba(109, 74, 255, 0.18);
+}
+
+.hero::after {
+    position: absolute;
+    top: -105px;
+    right: -62px;
+
+    width: 220px;
+    height: 220px;
+
+    content: "";
+    border: 1px solid #ffffff30;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 28px #ffffff0c,
+        0 0 0 56px #ffffff0a;
+}
+
+.hero p,
+.hero h2,
+.hero span {
+    position: relative;
+    z-index: 1;
+}
+
+.hero p {
+    margin: 0 0 5px;
+    color: #e9e2ff;
+    font-size: 14px;
+}
+
+.hero h2 {
+    margin: 0 0 8px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(25px, 4vw, 34px);
+    letter-spacing: -0.04em;
+}
+
+.hero span {
+    color: #f0ebff;
+    font-size: 14px;
+}
+
+
+/* 7. DASHBOARD STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-bottom: 30px;
+}
+
+.stat,
+.card,
+.quiz-card,
+.history-card,
+.menu-card,
+.result-summary {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.stat {
+    min-width: 0;
+    padding: 22px 20px;
+}
+
+.stat b {
+    display: block;
+    margin-bottom: 6px;
+
+    color: var(--primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(25px, 3vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* 8. SECTION TITLES */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin: 30px 0 14px;
+}
+
+.section-title h2 {
+    margin: 0;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    letter-spacing: -0.03em;
+}
+
+
+/* 9. QUIZ LIST */
+.quiz-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.quiz-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+    padding: 18px;
+
+    transition:
+        transform 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.quiz-card:hover,
+.menu-card:hover {
+    transform: translateY(-2px);
+    border-color: #d8ceff;
+    box-shadow: 0 14px 34px rgba(65, 42, 132, 0.1);
+}
+
+.quiz-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: var(--primary-soft);
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.quiz-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.quiz-info h3 {
+    margin: 0 0 5px;
+
+    font-size: 15px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.quiz-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* 10. BUTTONS */
+.btn {
+    padding: 12px 17px;
+
+    border: 0;
+    border-radius: 12px;
+
+    cursor: pointer;
+    font-weight: 700;
+
+    transition:
+        transform 0.15s,
+        background 0.15s,
+        box-shadow 0.15s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn.primary {
+    color: #ffffff;
+    background: var(--primary);
+    box-shadow: 0 7px 16px #6d4aff2b;
+}
+
+.btn.primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn.small {
+    padding: 9px 13px;
+
+    color: var(--primary);
+    background: var(--primary-soft);
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.btn.small:hover {
+    background: #e4dcff;
+}
+
+.icon-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px 15px;
+
+    color: var(--primary);
+    background: var(--primary-soft);
+
+    border: 1px solid #e5defe;
+    border-radius: 12px;
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.option:focus-visible {
+    outline: 3px solid #b8aaff;
+    outline-offset: 3px;
+}
+
+
+/* 11. MENU CARDS */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    padding: 22px;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.2s,
+        border-color 0.2s;
+}
+
+.menu-card > :first-child {
+    font-size: 26px;
+}
+
+.menu-card b {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+}
+
+.menu-card small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* 12. BOTTOM NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    z-index: 10;
+    bottom: 16px;
+    left: 50%;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+
+    width: min(calc(100% - 28px), 460px);
+    padding: 9px;
+
+    background: #ffffffed;
+    backdrop-filter: blur(18px);
+
+    border: 1px solid #e9e4f4;
+    border-radius: 20px;
+    box-shadow: 0 12px 38px #2a1a521a;
+
+    transform: translateX(-50%);
+}
+
+.bottom-nav a {
+    flex: 1;
+
+    padding: 7px 5px;
+
+    color: var(--muted);
+    border-radius: 13px;
+
+    text-align: center;
+    text-decoration: none;
+    font-size: 19px;
+
+    transition:
+        background 0.15s,
+        color 0.15s;
+}
+
+.bottom-nav a span {
+    display: block;
+    margin-top: 2px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.bottom-nav a.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+
+/* 13. CARDS & FORMS */
+.card {
+    padding: clamp(18px, 3vw, 26px);
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    margin: 0 0 14px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    letter-spacing: -0.03em;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+
+    color: #49415e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input,
+textarea,
+select {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+
+    color: var(--ink);
+    background: #ffffff;
+
+    border: 1px solid #e3dfed;
+    border-radius: 12px;
+    outline: none;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #aaa4b8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #a18bff;
+    box-shadow: 0 0 0 4px #6d4aff14;
+}
+
+textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+form .btn.primary {
+    width: 100%;
+    margin-top: 20px;
+}
+
+
+/* 14. QUESTION MANAGEMENT */
+.question-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.question-item h3 {
+    margin: 12px 0;
+
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.question-item p {
+    margin: 0 0 10px;
+
+    color: #635d73;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.danger-btn {
+    flex-shrink: 0;
+    padding: 9px 12px;
+
+    color: var(--danger);
+    background: #fff1f3;
+
+    border: 1px solid #ffe0e5;
+    border-radius: 10px;
+
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.danger-btn:hover {
+    background: #ffe4e9;
+}
+
+
+/* 15. QUIZ EXECUTION */
+.progress-wrap {
+    height: 8px;
+    margin: 8px 0 12px;
+
+    background: #e9e5f2;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(90deg, #6d4aff, #a28eff);
+    border-radius: 99px;
+
+    transition: width 0.25s;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.question-card {
+    margin-top: 20px;
+    padding: clamp(22px, 4vw, 34px);
+}
+
+.question-card h2 {
+    margin: 0 0 22px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(19px, 3vw, 24px);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    margin: 7px 0;
+    padding: 15px 16px;
+
+    color: var(--ink);
+    background: #ffffff;
+
+    border: 1px solid #e6e1f0;
+    border-radius: 14px;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        border-color 0.15s,
+        background 0.15s,
+        transform 0.15s;
+}
+
+.option:hover {
+    border-color: #c6b8ff;
+    transform: translateY(-1px);
+}
+
+.option b {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    color: #6c6383;
+    background: #f4f1fb;
+    border-radius: 10px;
+
+    font-size: 13px;
+}
+
+.option span {
+    font-size: 14px;
+}
+
+.option.selected {
+    background: #f6f3ff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px #6d4aff0c;
+}
+
+.option.selected b {
+    color: #ffffff;
+    background: var(--primary);
+}
+
+.timer {
+    padding: 9px 13px;
+
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 12px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer.warning {
+    color: var(--danger);
+    background: #fff0f2;
+}
+
+
+/* 16. QUIZ RESULTS & HISTORY */
+.result-summary {
+    margin-bottom: 28px;
+    padding: clamp(28px, 5vw, 44px);
+
+    background: linear-gradient(180deg, #ffffff, #fbfaff);
+    text-align: center;
+}
+
+.score-big {
+    color: var(--primary);
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(54px, 9vw, 76px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.06em;
+}
+
+.result-summary p {
+    margin: 10px 0 0;
+
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.history-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin: 10px 0;
+    padding: 18px 20px;
+}
+
+.history-card b {
+    font-size: 14px;
+}
+
+.history-card small {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.history-card strong {
+    color: var(--primary);
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    font-variant-numeric: tabular-nums;
+}
+
+.empty {
+    padding: 34px 20px;
+
+    color: var(--muted);
+    background: #ffffff;
+
+    border: 1px dashed #dcd5ec;
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+
+/* 17. LOGIN PAGE */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #e9e2ff 0%,
+            transparent 42%
+        ),
+        var(--page);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: clamp(26px, 5vw, 40px);
+
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 24px 70px #2a1a5214;
+
+    text-align: center;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+
+    background: var(--primary-soft);
+    border-radius: 23px;
+
+    font-size: 37px;
+}
+
+.login-card h1 {
+    margin: 0;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 30px;
+    letter-spacing: -0.05em;
+}
+
+.login-card p {
+    margin: 6px 0 25px;
+    color: var(--muted);
+}
+
+.login-card form {
+    text-align: left;
+}
+
+.login-card label:first-child {
+    margin-top: 0;
+}
+
+
+/* 18. TABLET & MOBILE */
+@media (max-width: 700px) {
+    .app {
+        width: min(100% - 30px, 560px);
+        padding-bottom: 100px;
+    }
+
+    .header {
+        padding: 22px 0 18px;
+    }
+
+    .container {
+        padding-top: 20px;
+    }
+
+    .hero {
+        border-radius: 22px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 17px 12px;
+        border-radius: 16px;
+    }
+
+    .stat small {
+        font-size: 11px;
+    }
+
+    .quiz-list {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-card {
+        padding: 15px;
+    }
+
+    .section-title {
+        margin-top: 25px;
+    }
+
+    .bottom-nav {
+        bottom: 10px;
+    }
+
+    .question-item {
+        gap: 10px;
+    }
+
+    .question-item .danger-btn {
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+}
+
+
+/* 19. SMALL MOBILE */
+@media (max-width: 420px) {
+    .app {
+        width: calc(100% - 24px);
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 14px 8px;
+    }
+
+    .stat b {
+        font-size: 24px;
+    }
+
+    .stat small {
+        font-size: 10px;
+    }
+
+    .menu-grid {
+        gap: 10px;
+    }
+
+    .menu-card {
+        padding: 17px;
+    }
+
+    .quiz-card {
+        gap: 10px;
+    }
+
+    .quiz-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .btn.small {
+        padding: 8px 10px;
+    }
+
+    .history-card {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+}
+
+
+/* 20. DESKTOP */
+@media (min-width: 1000px) {
+    .container {
+        padding-top: 28px;
+    }
+
+    .hero {
+        margin-bottom: 24px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bottom-nav {
+        bottom: 22px;
+    }
+}
+
+
+/* 21. ACCESSIBILITY: REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
